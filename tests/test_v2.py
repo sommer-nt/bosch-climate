@@ -228,6 +228,24 @@ def test_grosse_raeume_werden_in_zonen_geteilt(art, flaeche, hoehe):
             assert k.innengeraete == len(bed)
 
 
+def test_zonen_teilen_personen_auf_und_large_split_ist_loesbar():
+    """Veranstaltungsraum mit 200 Personen: Jede Zone trägt nur ihren Anteil der Personen –
+    sonst rechnet jede Zone mit allen Personen und kein Gerät deckt die Last."""
+    r = Raum(name="Eventhalle", raumart="Seminar / Schulung", flaeche=375, hoehe=3.0, lage="outside",
+             waende=[Wand(ausrichtung="N", laenge=25, fenster=0)], dach=True, dachform="saddle_eastwest",
+             vertikal="above_heated", baualter="2002-heute", ig_bauart="Deckenkassette", personen=200,
+             lueftung="anlage")
+    p = Projekt(raeume=[r])
+    for mit_large in (False, True):
+        bed = A.bedarfe(p, KAT, mit_large=mit_large)
+        assert len(bed) > 1
+        assert sum(b.raum.personen for b in bed) == 200
+        assert max(b.raum.personen for b in bed) - min(b.raum.personen for b in bed) <= 1
+    large = [k for k in A.konzepte(p, KAT) if k.key == "large"]
+    assert large and large[0].gedeckt
+    assert all(t.set is not None and A.ist_large(t.set) for t in large[0].teilsysteme)
+
+
 def test_kleine_raeume_bleiben_ganz():
     p = beispielprojekt()
     assert len(A.bedarfe(p, KAT)) == len(p.raeume)

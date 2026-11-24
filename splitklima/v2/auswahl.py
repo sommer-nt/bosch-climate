@@ -102,10 +102,13 @@ def linie_passt(a: Artikel, linie: str) -> bool:
 
 
 def _teilraum(r: Raum, k: int, i: int) -> Raum:
-    """Raum in k gleich große Zonen teilen (Fläche, Wände, Fenster, Dach anteilig)."""
+    """Raum in k gleich große Zonen teilen (Fläche, Wände, Fenster, Dach und Personen anteilig).
+    Personen werden ganzzahlig verteilt; die vorderen Zonen erhalten den Rest (Summe = Raum)."""
     t = r.model_copy(deep=True)
     t.name = f"{r.name} · Zone {i}/{k}"
     t.flaeche = r.flaeche / k
+    n = r.personen or 0
+    t.personen = n // k + (1 if i <= n % k else 0)
     t.dachflaeche = (r.dachflaeche or 0) / k
     for w in t.waende:
         w.laenge, w.fenster = w.laenge / k, w.fenster / k
