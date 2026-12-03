@@ -2,4 +2,6 @@
 maxUploadSize = 50   # MB je Datei (Claude-API-Grenze: 32 MB je Anfrage)
 
 [theme]
-primaryColor = "#005691"
+primaryColor = "#007BC0"
+baseRadius = "none"
+font = "sans-serif"

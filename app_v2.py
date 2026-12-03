@@ -59,7 +59,7 @@ if _passwort and not st.session_state.get("angemeldet"):
 KATALOG = katalog_standard()
 kopf, schalter = st.columns([5, 1], vertical_alignment="center")
 kopf.markdown(f'<div class="marke"><b>BOSCH</b> <span>Climate</span> · {T("Split-Klima Konfigurator")}'
-              f'<span class="v2-badge">{T("Version 2 · Testumgebung")}</span></div>'
+              f'<span class="v2-badge">{T("Version 2 · Testumgebung")} · {T("Stand: 03.12.2026")}</span></div>'
               f'<div style="color:#5c6773;font-size:.8rem;margin-bottom:.6rem">'
               f'{T("Gesamtsortiment {q} · Rechenkern {v}", q=T(KATALOG.quelle), v=P.TOOL_VERSION)}</div>',
               unsafe_allow_html=True)

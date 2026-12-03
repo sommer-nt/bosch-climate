@@ -8,6 +8,7 @@ Geräteauswahl kommt aus ``splitklima.v2.auswahl`` (Gesamtsortiment aus dem Kata
 
 from __future__ import annotations
 
+import html
 import os
 import tempfile
 import threading
@@ -39,6 +40,7 @@ from splitklima.v2 import assistent as AS
 from splitklima.v2 import fotos as FO
 from splitklima.v2 import speichern as SP
 from splitklima.v2 import zubehoer as Z
+from splitklima.v2 import kaeltekreis as KK
 from splitklima.v2.katalog import FARBEN, Katalog
 from splitklima.v2.piktogramme import svg
 
@@ -47,7 +49,12 @@ MIME = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".
         ".webp": "image/webp"}
 MAX_MB = 30
 BILD_MAX = 300  # px – Katalogbilder nicht stärker vergrößern (Quelle nur ~150 px breit)
-BLAU = "#005691"
+BLAU = "#007BC0"  # Bosch Blue
+DUNKELBLAU = "#00629A"
+ROT = "#ED0007"  # Bosch Red
+# Bosch-Supergraphic als schmales Farbband (Rot – Violett – Blau – Türkis – Grün)
+SUPERGRAPHIC = ("linear-gradient(90deg, #ED0007 0%, #9E2896 22%, #18837E 48%, #007BC0 70%, "
+                "#00884A 88%, #ED0007 100%)")
 
 SCHRITTE = [("system", N_("System"), ":material/hub:"), ("gebaeude", N_("Gebäude"), ":material/home:"),
             ("raeume", N_("Räume"), ":material/meeting_room:"), ("ergebnis", N_("Ergebnis"), ":material/task_alt:")]
@@ -103,7 +110,7 @@ div[class*="st-key-zusammenfassung"], div[class*="st-key-ergebnis-karte"] {{over
 /* Auswahlkarten: ganze Karte klickbar, gewählte Karte blau umrandet */
 div[class*="st-key-karte-"] {{position:relative; transition:border-color .15s, box-shadow .15s; cursor:pointer;
                               border-radius:.6rem}}
-div[class*="st-key-karte-"]:hover {{border-color:#7fa9cc !important; box-shadow:0 2px 10px rgba(0,86,145,.12)}}
+div[class*="st-key-karte-"]:hover {{border-color:#56b0e6 !important; box-shadow:0 2px 10px rgba(0,123,192,.12)}}
 div[class*="st-key-karte-"]:has(.karte.an) {{border:2px solid {BLAU} !important; background:#f2f7fb}}
 div[class*="st-key-kbtn-"] {{position:absolute !important; inset:0 !important; width:100% !important;
                              height:100% !important; z-index:3; margin:0 !important}}
@@ -145,7 +152,7 @@ div[class*="st-key-navr-"] button p {{font-size:.86rem}}
 [data-testid="stMetricValue"] {{font-size:clamp(1.35rem, 2.3vw, 2.25rem) !important}}
 [data-testid="stMetricValue"] > div {{overflow:visible !important; text-overflow:clip !important}}
 /* ---------- Plan fotografieren: Upload-Feld als großer Kamera-Knopf */
-.st-key-kamera [data-testid="stFileUploaderDropzone"] {{background:#eef5fb; border:1.5px dashed #7fa9cc}}
+.st-key-kamera [data-testid="stFileUploaderDropzone"] {{background:#eef5fb; border:1.5px dashed #56b0e6}}
 .st-key-kamera [data-testid="stFileUploaderDropzoneInstructions"] {{display:none}}
 .st-key-kamera button:not([data-testid="stBaseButton-minimal"]) {{font-size:0 !important;
     background:{BLAU} !important; color:white !important; border:none !important; padding:.55rem 1.1rem !important;
@@ -161,7 +168,7 @@ div[class*="st-key-navr-"] button p {{font-size:.86rem}}
 /* ---------- Planungs-Assistent: Chat-Blase unten rechts */
 .st-key-chatfab {{position:fixed !important; right:1.6rem; bottom:1.6rem; z-index:1002; width:auto !important}}
 .st-key-chatfab button {{background:{BLAU} !important; color:white !important; border:none !important;
-    border-radius:2rem !important; padding:.75rem 1.2rem !important; box-shadow:0 6px 20px rgba(0,86,145,.35)}}
+    border-radius:2rem !important; padding:.75rem 1.2rem !important; box-shadow:0 6px 20px rgba(0,123,192,.35)}}
 .st-key-chatfab button:hover {{filter:brightness(1.1)}}
 .st-key-chatpanel {{position:fixed !important; right:1.6rem; bottom:1.6rem; z-index:1002; width:400px !important;
     max-height:calc(100vh - 6rem); overflow-y:auto; background:white; border:1px solid #dfe3e8;
@@ -266,6 +273,33 @@ body:has(.st-key-chatpanel) .mobilpreis {{display:none !important}}
   .mp-info {{font-size:.75rem; color:#5c6773}}
   .mp-preis {{font-size:1.35rem; font-weight:700; color:{BLAU}; white-space:nowrap}}
 }}
+/* ---------- Bosch-Markenauftritt: Farben, eckige Formen, Supergraphic-Band */
+.stApp {{font-family:"Bosch Sans", "Helvetica Neue", Helvetica, Arial, sans-serif}}
+.stApp::before {{content:""; position:fixed; top:0; left:0; right:0; height:6px; z-index:1000000;
+                 background:{SUPERGRAPHIC}}}
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp h5 {{color:#000; font-weight:700; letter-spacing:0}}
+.marke {{letter-spacing:0}} .marke b {{color:{ROT}; letter-spacing:.02em}} .marke span:not(.v2-badge) {{color:#000}}
+.v2-badge {{border-radius:0 !important; background:#000 !important; color:#fff !important}}
+.stApp button, .stApp input, .stApp textarea, .stApp select, [data-baseweb="select"] > div,
+[data-baseweb="input"], [data-baseweb="base-input"], [data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stExpander"] details, [data-testid="stAlert"] > div, div[class*="st-key-karte-"],
+.st-key-chatpanel, .auslauf-liste, .zub-gesperrt, .empf, [data-testid="stFileUploaderDropzone"],
+div[data-testid="stDataFrame"], [data-testid="stTooltipContent"] {{border-radius:0 !important}}
+.stApp button[kind="primary"], .stApp [data-testid="stBaseButton-primary"] {{background:{BLAU}; border-color:{BLAU}}}
+.stApp button[kind="primary"]:hover, .stApp [data-testid="stBaseButton-primary"]:hover {{background:{DUNKELBLAU};
+    border-color:{DUNKELBLAU}}}
+.st-key-chatfab button {{border-radius:0 !important}}
+div[class*="st-key-karte-"]:has(.karte.an) {{background:#e8f4fb}}
+.zub-gruppe {{color:#000; border-bottom:2px solid {BLAU}}}
+.preis {{color:#000}}
+.kk-tabelle {{width:100%; border-collapse:collapse; font-size:.86rem; margin:.4rem 0 .6rem}}
+.kk-tabelle th {{text-align:left; font-weight:600; color:#000; border-bottom:2px solid {BLAU}; padding:.35rem .5rem}}
+.kk-tabelle td {{border-bottom:1px solid #e0e2e5; padding:.35rem .5rem; vertical-align:top}}
+.kk-tabelle td:first-child {{text-align:center; width:2.5rem}}
+.kk-adapter {{color:#000; background:#fff4e5}} .kk-adapter b {{color:{BLAU}}}
+.kk-ohne {{color:#6b7177}}
+.kk-strom {{font-size:.9rem; padding:.35rem .6rem; background:#eff1f2; border-left:4px solid {BLAU}; margin:.1rem 0 .4rem}}
+.kk-strom.drei {{background:#fff4e5; border-left-color:{ROT}}}
 </style>
 """
 
@@ -492,8 +526,8 @@ WEBCAM_CSS = """
 .wc {font-family: var(--st-font, "Source Sans Pro", sans-serif); font-size:.95rem}
 button {font:inherit; font-weight:600; border-radius:.5rem; padding:.5rem 1rem; cursor:pointer;
   border:1px solid #c5d3df; background:white; color:#1f2b37}
-button:hover {border-color:#005691; color:#005691}
-.start, .haupt {background:#005691; color:white; border-color:#005691}
+button:hover {border-color:#007BC0; color:#007BC0}
+.start, .haupt {background:#007BC0; color:white; border-color:#007BC0}
 .start:hover, .haupt:hover {filter:brightness(1.1); color:white}
 small {font-weight:400; opacity:.8}
 .rahmen {position:relative; margin-top:.6rem; max-width:720px; border-radius:.6rem; overflow:hidden;
@@ -1280,6 +1314,64 @@ def _teilsystem_karte(t: A.Teilsystem, p: Projekt) -> None:
                             f"{farbe}</span>", unsafe_allow_html=True)
 
 
+def kaeltekreis_bereich(p: Projekt, konzept: A.Konzept) -> None:
+    """Zulässige Leitungslängen und Anschlussbelegung mit Adaptern je Kältekreis (Lastenheft F-007a, Z-005)."""
+    st.markdown("##### " + T("Kältemittelleitungen, Adapter und Stromanschluss"))
+    c1, c2 = st.columns([1, 3], vertical_alignment="bottom")
+    neu = c1.number_input(T("Leitungslänge je Innengerät (m)"), 1.0, 100.0, float(p.leitungslaenge), 1.0,
+                          key=_k("leitungslaenge"), help=T("Einfache Länge der Kältemittelleitung zwischen Innen- und "
+                                                         "Außeneinheit; Grundlage für Prüfung und Zubehör."))
+    if neu != p.leitungslaenge:
+        p.leitungslaenge = neu
+        st.rerun()
+    c2.caption(T("Grenzwerte laut Bosch-Stammdaten. Maßgeblich ist die Installationsanleitung des Geräts.") + " "
+               + T("Absicherung und Leitungsquerschnitt laut Montageanleitung des Herstellers; eine "
+                   "elektrische Anschlussplanung erfolgt nicht."))
+    kreise = KK.fuer_konzept(konzept, p)
+    drei = [kk for kk in kreise if kk.phasen == 3]
+    if drei:
+        st.warning(T("Drehstrom nötig: {n} von {g} Außeneinheiten brauchen einen 400-V-Anschluss mit 3 Außenleitern "
+                     "(L1, L2, L3) – vorab mit dem Elektriker klären.", n=len(drei), g=len(kreise)),
+                   icon=":material/bolt:")
+    for kk in kreise:
+        with st.container(border=True):
+            st.markdown(f"**{T(kk.bezeichnung)}** · {kk.geraet}")
+            netz, leiter = KK.stromanschluss(kk.phasen)
+            st.markdown(f'<div class="kk-strom{" drei" if kk.phasen == 3 else ""}">⚡ <b>{T("Stromanschluss")}:</b> '
+                        f'{netz} · {leiter}</div>', unsafe_allow_html=True)
+            m = st.columns(4)
+            m[0].metric(T("max. Leitungslänge"), f"{kk.max_leitung_m:g} m" if kk.max_leitung_m else "–",
+                        help=T("Herstellerangabe „max. zulässiger Abstand zwischen Innen- und Außeneinheit“"))
+            m[1].metric(T("max. Höhenunterschied"), f"{kk.max_hoehe_m:g} m" if kk.max_hoehe_m else "–")
+            m[2].metric(T("Kältemittel"), kk.kaeltemittel or "–",
+                        help=T("Füllmenge ab Werk") + (f": {de(kk.fuellung_kg, 2)} kg" if kk.fuellung_kg else " –"))
+            m[3].metric(T("Nachfüllung"), f"{kk.zusatz_g_m:g} g/m" if kk.zusatz_g_m else "–",
+                        help=T("Je Meter über der vorgefüllten Leitungslänge laut Installationsanleitung"))
+            if kk.art == "multi" and kk.anschluesse:
+                kopf = "".join(f"<th>{h}</th>" for h in (T("Anschluss"), T("Raum"), T("Innengerät"),
+                                                          T("Außeneinheit Flüssigkeit / Gas"),
+                                                          T("Innengerät Flüssigkeit / Gas"), T("Adapter")))
+                zeilen = "".join(
+                    f'<tr><td>{a.nr}</td><td>{html.escape(T(a.raum))}</td><td>{html.escape(a.innen)}</td>'
+                    f'<td>{a.ae_fluessig or "–"} / {a.ae_gas or "–"}</td><td>{a.ie_fluessig or "–"} / {a.ie_gas or "–"}</td>'
+                    + (f'<td class="kk-adapter">' + "<br>".join(f"<b>{nr}</b> · {html.escape(text)}" for nr, text in a.adapter)
+                       + "</td>" if a.adapter else f'<td class="kk-ohne">{T("kein Adapter")}</td>') + "</tr>"
+                    for a in kk.anschluesse)
+                st.markdown(f'<table class="kk-tabelle"><thead><tr>{kopf}</tr></thead><tbody>{zeilen}</tbody></table>',
+                            unsafe_allow_html=True)
+            elif kk.anschluesse:
+                a = kk.anschluesse[0]
+                st.caption(T("Set ab Werk aufeinander abgestimmt: Leitungen {fl} / {gas}, kein Adapter nötig.",
+                             fl=a.ae_fluessig or "–", gas=a.ae_gas or "–"))
+            for f in kk.fehler:
+                st.error(f, icon=":material/error:")
+            for h in kk.hinweise:
+                st.warning(h, icon=":material/info:")
+            if not kk.fehler:
+                st.caption("✓ " + T("Geplante Leitung {l} m je Innengerät innerhalb der Herstellergrenze.",
+                                    l=f"{p.leitungslaenge:g}") if kk.max_leitung_m else "")
+
+
 @lru_cache(maxsize=128)
 def _bild_uri(pfad: str, kante: int = 72) -> str:
     """Kleines Vorschaubild als data-URI (für Bildspalten in Tabellen)."""
@@ -1623,6 +1715,7 @@ def seite_ergebnis(p: Projekt, kat: Katalog) -> None:
     for j, t in enumerate(gewaehlt.teilsysteme):
         with sp[j % 2]:
             _teilsystem_karte(t, p)
+    kaeltekreis_bereich(p, gewaehlt)
 
     # ------------------------------------------------------------ Details (eingeklappt)
     zubehoer_bereich(p, gewaehlt, kat)

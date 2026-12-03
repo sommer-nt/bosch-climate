@@ -1251,3 +1251,69 @@ def test_plausibilitaet_fehler_und_gesamtstatus():
     k = next(k for k in A.konzepte(p, KAT) if k.empfohlen)
     s = PA.gesamtstatus(p, k, KAT)
     assert s.stufe == "unvollstaendig" and any(r.name in g for g in s.gruende)
+
+
+# ---------------------------------------------------------------- Kältekreis: Leitungslängen und Adapter
+from splitklima.v2 import kaeltekreis as KK  # noqa: E402
+
+
+def _artikel(typ: str):
+    return next(a for a in [*KAT.aussen, *KAT.innen, *KAT.sets] if a.typ == typ)
+
+
+def _multi(aussen: str, innen: list[str]) -> A.Teilsystem:
+    raeume = [Raum(name=f"Raum {i + 1}") for i in range(len(innen))]
+    return A.Teilsystem("Multi-Split 1", "multi", raeume, 0, 0, aussen=_artikel(aussen),
+                        innen=[(r, _artikel(t)) for r, t in zip(raeume, innen)])
+
+
+def test_kaeltekreis_adapter_tabelle_und_richtung():
+    assert KK.adapter_fuer('1/4"', '3/8"') == "7733703603"
+    assert KK.adapter_fuer('3/8"', '1/2"') == "7733703604"
+    assert KK.adapter_fuer('1/2"', '3/8"') == "7733703607"
+    assert KK.adapter_fuer('1/4"', '5/8"') is None
+    assert all(KAT.zubehoer_nr(a["bestellnr"]) for a in KK.daten()["adapter"])
+
+
+def test_kaeltekreis_belegung_minimiert_adapter():
+    ports = {"fluessig": ['1/4"', '1/4"', '1/4"'], "gas": ['3/8"', '3/8"', '1/2"']}
+    innen = [("Bad", "klein", {"fluessig": '1/4"', "gas": '3/8"'}),
+             ("Wohnen", "gross", {"fluessig": '1/4"', "gas": '1/2"'}),
+             ("Büro", "klein", {"fluessig": '1/4"', "gas": '3/8"'})]
+    belegt = KK.belegung(ports, innen)
+    assert [a.nr for a in belegt] == [1, 2, 3]
+    assert next(a for a in belegt if a.raum == "Wohnen").nr == 3  # großes Gerät an den großen Anschluss
+    assert not any(a.adapter or a.problem for a in belegt)
+
+
+def test_kaeltekreis_multi_mit_adapter_und_grenzen():
+    p = Projekt()
+    p.leitungslaenge = 5
+    kk = KK.fuer_teilsystem(_multi("CL5000M 79/3 E", ["CL3000iU W 53 E"]), p)
+    assert kk.art == "multi" and kk.max_leitung_m and kk.kaeltemittel == "R32"
+    assert kk.adapter == {"7733703604": 1} and not kk.fehler
+    p.leitungslaenge = kk.max_leitung_m + 5
+    assert any("überschreiten" in f for f in KK.fuer_teilsystem(_multi("CL5000M 79/3 E", ["CL3000iU W 53 E"]), p).fehler)
+    # Adapter landen in der Zubehörliste
+    konzept = A.Konzept("multi", "Multi", "", [_multi("CL5000M 79/3 E", ["CL3000iU W 53 E"])])
+    p.leitungslaenge = 5
+    mengen, grund, _ = Z.vorschlag(p, konzept, KAT)
+    assert mengen.get("7733703604") == 1 and "Gas" in grund["7733703604"]
+
+
+def test_kaeltekreis_alle_sets_mit_grenzwert_oder_hinweis():
+    p = Projekt()
+    for s in KAT.sets:
+        t = A.Teilsystem("Set", "single", [Raum(name="R")], 0, 0, set=s)
+        kk = KK.fuer_teilsystem(t, p)
+        assert kk.max_leitung_m or any("nicht angegeben" in h for h in kk.hinweise), s.typ
+    assert all(v.get("anschluesse") for v in KK.daten()["aussen"].values())
+
+
+def test_kaeltekreis_stromanschluss_phasen():
+    p = Projekt()
+    drei = next(s for s in KAT.sets if s.phasen == 3)
+    kk = KK.fuer_teilsystem(A.Teilsystem("Set", "single", [Raum(name="R")], 0, 0, set=drei), p)
+    assert kk.phasen == 3 and "L3" in KK.stromanschluss(kk.phasen)[1]
+    kk = KK.fuer_teilsystem(_multi("CL5000M 79/3 E", ["CL3000iU W 53 E"]), p)
+    assert kk.phasen == 1 and KK.stromanschluss(1) == ("230 V, 1-phasig", "1 Außenleiter (L1)")

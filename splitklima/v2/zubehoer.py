@@ -249,6 +249,13 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
                 T("Grundausstattung: Steuerleitung je Innengerät (5,5 m je Kabel)"))
         elif ie.kuehl <= 7.5:
             add(NR_KABEL_GROSS, math.ceil(laenge / 5.5), T("Grundausstattung: Steuerleitung 2,5 mm² für 7-kW-Geräte"))
+    # Adapter je Anschluss der Multi-Split-Außeneinheit (Lastenheft Z-005)
+    from .kaeltekreis import fuer_konzept
+    for kk in fuer_konzept(konzept, projekt):
+        for an in kk.anschluesse:
+            for nr, text in an.adapter:
+                add(nr, 1, T("Anschluss {nr} ({raum}) an {geraet}: {adapter}", nr=an.nr, raum=T(an.raum), geraet=kk.geraet,
+                             adapter=text))
     if ohne_rohr:
         hinweise.append(T("Kältemittelleitung für Geräte über 7 kW ({raeume}) nicht als Paket im Katalog – Kupferrohr "
                           "und Kabel bauseits nach Montageanleitung.", raeume=", ".join(sorted(set(ohne_rohr)))))

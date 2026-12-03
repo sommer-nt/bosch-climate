@@ -1,0 +1,817 @@
+{
+ "quelle": "ARGE-Stammdaten Bosch Thermotechnik (Preisanpassung 01/2027); Anschlussbelegung Gesamtkatalog 03/2026 S. 3031/3054; Zusatzfüllmenge Multi-Split ergänzend aus dem Ergänzungskatalog 09/2026. Leitungs- und Höhengrenzen laut Herstellerangabe „Max. zulässiger Abstand zwischen Innen- und Außeneinheit“.",
+ "aussen": {
+  "CL5000M 105/4 E": {
+   "max_leitung_m": 80.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.1,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "1/2\""
+    ]
+   }
+  },
+  "CL5000M 125/5 E": {
+   "max_leitung_m": 80.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "1/2\""
+    ]
+   }
+  },
+  "CL5000M 53/2 E": {
+   "max_leitung_m": 40.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.25,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\""
+    ]
+   }
+  },
+  "CL5000M 53/3 E": {
+   "max_leitung_m": 60.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.5,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\""
+    ]
+   }
+  },
+  "CL5000M 79/3 E": {
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.85,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\""
+    ]
+   }
+  },
+  "CL7000M 53/2 E": {
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.5,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\""
+    ]
+   }
+  },
+  "CL7000M 79/3 E": {
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.1,
+   "zusatz_g_m": 12.0,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "1/2\""
+    ]
+   }
+  },
+  "CL5001M 105/4 E": {
+   "max_leitung_m": 80.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.1,
+   "zusatz_g_m": null,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "1/2\""
+    ]
+   }
+  },
+  "CL5001M 125/5 E": {
+   "max_leitung_m": 80.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.1,
+   "zusatz_g_m": null,
+   "anschluesse": {
+    "fluessig": [
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\"",
+     "1/4\""
+    ],
+    "gas": [
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "3/8\"",
+     "1/2\""
+    ]
+   }
+  }
+ },
+ "sets": {
+  "cl5001l-set264cc": {
+   "typ": "CL5001L-Set 26 4CC",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.65,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl5001l-set354cc": {
+   "typ": "CL5001L-Set 35 4CC",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.71,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl5001l-set534cc": {
+   "typ": "CL5001L-Set 53 4CC",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.15,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl5001l-set704c": {
+   "typ": "CL5001L-Set 70 4C",
+   "max_leitung_m": 50.0,
+   "max_hoehe_m": 25.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1054c-3": {
+   "typ": "CL5001L-Set 105 4C-3",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1404c-3": {
+   "typ": "CL5001L-Set 140 4C-3",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1604c-3": {
+   "typ": "CL5001L-Set 160 4C-3",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 3.2,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set53cf": {
+   "typ": "CL5001L-Set 53 CF",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.15,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl5001l-set70cf": {
+   "typ": "CL5001L-Set 70 CF",
+   "max_leitung_m": 50.0,
+   "max_hoehe_m": 25.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set105cf": {
+   "typ": "CL5001L-Set 105 CF",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set140cf-3": {
+   "typ": "CL5001L-Set 140 CF-3",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set160cf-3": {
+   "typ": "CL5001L-Set 160 CF-3",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 3.2,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set26cne": {
+   "typ": "CL5001L-Set 26 CNE",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.65,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl5001l-set35cne": {
+   "typ": "CL5001L-Set 35 CNE",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.71,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl5001l-set53cne": {
+   "typ": "CL5001L-Set 53 CNE",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.15,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl5001l-set534cctwin": {
+   "typ": "CL5001L-Set 53 4CC Twin",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.15,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl5001l-set704cctwin": {
+   "typ": "CL5001L-Set 70 4CC Twin",
+   "max_leitung_m": 50.0,
+   "max_hoehe_m": 25.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1054cc-3twin": {
+   "typ": "CL5001L-Set 105 4CC -3 Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1404c-3twin": {
+   "typ": "CL5001L-Set 140 4C -3 Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set105cf-3twin": {
+   "typ": "CL5001L-Set 105 CF -3 Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set140cf-3twin": {
+   "typ": "CL5001L-Set 140 CF -3 Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set704cctriple": {
+   "typ": "CL5001L-Set 70 4CC Triple",
+   "max_leitung_m": 50.0,
+   "max_hoehe_m": 25.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1054cc-3triple": {
+   "typ": "CL5001L-Set 105 4CC -3 Triple",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1604cctriple": {
+   "typ": "CL5001L-Set 160 4CC Triple",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 3.2,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1054cc-3doubletwin": {
+   "typ": "CL5001L-Set 105 4CC -3 Double Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.4,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl5001l-set1404cc-3doubletwin": {
+   "typ": "CL5001L-Set 140 4CC -3 Double Twin",
+   "max_leitung_m": 75.0,
+   "max_hoehe_m": 30.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 2.9,
+   "zusatz_g_m": null,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "clc8001i-set25e": {
+   "typ": "CLC8001i-Set 25 E",
+   "max_leitung_m": 15.0,
+   "max_hoehe_m": null,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.1,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "clc8001i-set25et": {
+   "typ": "CLC8001i-Set 25 ET",
+   "max_leitung_m": 15.0,
+   "max_hoehe_m": null,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.1,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "clc8001i-set25es": {
+   "typ": "CLC8001i-Set 25 ES",
+   "max_leitung_m": 15.0,
+   "max_hoehe_m": null,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.1,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "clc8001i-set25er": {
+   "typ": "CLC8001i-Set 25 ER",
+   "max_leitung_m": 15.0,
+   "max_hoehe_m": null,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.1,
+   "zusatz_g_m": null,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl7000i-set20e": {
+   "typ": "CL7000i-Set 20 E",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.85,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl7000i-set26e": {
+   "typ": "CL7000i-Set 26 E",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.9,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl7000i-set53e": {
+   "typ": "CL7000i-Set 53 E",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.25,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl7000i-set26es": {
+   "typ": "CL7000i-Set 26 ES",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.9,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl7000i-set26eb": {
+   "typ": "CL7000i-Set 26 EB",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.9,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl3200i-set26we": {
+   "typ": "CL3200i-Set 26 WE",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.6,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl3200i-set35we": {
+   "typ": "CL3200i-Set 35 WE",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 0.65,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl3200i-set53we": {
+   "typ": "CL3200i-Set 53 WE",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.1,
+   "zusatz_g_m": 12.0,
+   "fluessig": "1/4\"",
+   "gas": "1/2\""
+  },
+  "cl3200i-set70we": {
+   "typ": "CL3200i-Set 70 WE",
+   "max_leitung_m": 50.0,
+   "max_hoehe_m": 25.0,
+   "kaeltemittel": "R32",
+   "fuellung_kg": 1.45,
+   "zusatz_g_m": 24.0,
+   "fluessig": "3/8\"",
+   "gas": "5/8\""
+  },
+  "cl6000ip-set26wf": {
+   "typ": "CL6000iP-Set 26 W F",
+   "max_leitung_m": 10.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R290",
+   "fuellung_kg": 0.38,
+   "zusatz_g_m": 10.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  },
+  "cl6000ip-set35wf": {
+   "typ": "CL6000iP-Set 35 W F",
+   "max_leitung_m": 10.0,
+   "max_hoehe_m": 15.0,
+   "kaeltemittel": "R290",
+   "fuellung_kg": 0.38,
+   "zusatz_g_m": 10.0,
+   "fluessig": "1/4\"",
+   "gas": "3/8\""
+  }
+ },
+ "innen": {
+  "CL3200iM W 20 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3200iU W 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3200iU W 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3200iU W 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3200iU W 70 E": {
+   "fluessig": "3/8\"",
+   "gas": "5/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iM 4CC 21 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iM 4CC 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iU 4CC 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iU 4CC 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5001iU 4CC 21 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": 15.0,
+   "max_hoehe_m": 15.0
+  },
+  "CL5001iU 4CC 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0
+  },
+  "CL5001iU 4CC 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0
+  },
+  "CL5001iU 4CC 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": 30.0,
+   "max_hoehe_m": 20.0
+  },
+  "CL5000iM CN 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": 25.0,
+   "max_hoehe_m": 10.0
+  },
+  "CL5000iU CN 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iU CN 50 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 20 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 26 ES": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 26 EB": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 35 ES": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 35 EB": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL7000iU W 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL5000iM 1C 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": 40.0,
+   "max_hoehe_m": 15.0
+  },
+  "CL5000iM 1C 35 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": 15.0
+  },
+  "CL5000iM 1C 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": 15.0
+  },
+  "CL5000iM 1C 70 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": 15.0
+  },
+  "CL3000iU W 26 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3000iU W 53 E": {
+   "fluessig": "1/4\"",
+   "gas": "1/2\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3000iU W 70 E": {
+   "fluessig": "3/8\"",
+   "gas": "5/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  },
+  "CL3000iU W 20 E": {
+   "fluessig": "1/4\"",
+   "gas": "3/8\"",
+   "max_leitung_m": null,
+   "max_hoehe_m": null
+  }
+ },
+ "adapter": [
+  {
+   "bestellnr": "7733703603",
+   "odu": "1/4\"",
+   "idu": "3/8\""
+  },
+  {
+   "bestellnr": "7733703604",
+   "odu": "3/8\"",
+   "idu": "1/2\""
+  },
+  {
+   "bestellnr": "7733703605",
+   "odu": "1/2\"",
+   "idu": "5/8\""
+  },
+  {
+   "bestellnr": "7733703606",
+   "odu": "3/8\"",
+   "idu": "1/4\""
+  },
+  {
+   "bestellnr": "7733703607",
+   "odu": "1/2\"",
+   "idu": "3/8\""
+  }
+ ]
+}
