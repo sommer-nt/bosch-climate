@@ -164,6 +164,11 @@ class Projekt(BaseModel):
     app_steuerung: bool = False  # WLAN-Gateways, wo nicht integriert
     boerdelfrei: bool = False  # SAE-Klemmringverschraubungen statt Bördeln
     kondensatpumpe: bool = False  # Kondensat ohne natürliches Gefälle
+    # Kondensatpumpe für Wandgeräte: Silent+ mini unter dem Gerät, im Kabelkanal verborgen oder Geräteeinbau
+    pumpe_wand: Literal["mini", "kanal", "einbau"] = "mini"
+    # Zubehörgruppen, die der Installateur selbst stellt (z. B. Rohr und Kabel von der Rolle): rohr, kabel,
+    # kondensat, konsole – diese Artikel werden nicht vorgeschlagen
+    bauseits: list[str] = Field(default_factory=list)
     zubehoer_mengen: dict[str, int] = Field(default_factory=dict)  # manuelle Mengen je Bestell-Nr.
     # Version 2: Bauart/Speichermasse des Gebäudes (F-013) – gilt für alle Räume
     speicher: Literal["light", "mid", "heavy"] = "mid"

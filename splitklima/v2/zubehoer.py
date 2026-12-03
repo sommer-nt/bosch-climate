@@ -27,7 +27,15 @@ ROHRE = {
 KLEMMRING = {'1/4"': "7738345078", '3/8"': "7738345079", '1/2"': "7738345080", '5/8"': "7738345081"}
 NR_KABEL_KLEIN, NR_KABEL_GROSS = "7733701741", "7733704678"  # Kommunikationskabel 5,5 m (≤ 5,3 kW / 7 kW)
 NR_SPIRALSCHLAUCH = "7738345076"  # Kondensat Ø 16 mm, Rolle 30 m
-NR_PUMPE_WAND, NR_PUMPE_EINBAU = "7738345075", "7738346711"
+NR_PUMPE_WAND, NR_PUMPE_EINBAU, NR_PUMPE_KANAL = "7738345075", "7738346711", "7738345958"
+# Kondensatpumpe für Wandgeräte – frei wählbar (Projekt.pumpe_wand)
+PUMPE_WAND = {"mini": NR_PUMPE_WAND, "kanal": NR_PUMPE_KANAL, "einbau": NR_PUMPE_EINBAU}
+PUMPE_WAND_LABEL = {"mini": N_("Silent+ mini – unter dem Wandgerät"),
+                    "kanal": N_("Mit Kabelkanal – Pumpe im Kanal verborgen"),
+                    "einbau": N_("Geräteeinbau – im Innengerät")}
+# Zubehör, das der Installateur bauseits stellen kann (Projekt.bauseits)
+BAUSEITS = {"rohr": N_("Kältemittelleitung"), "kabel": N_("Steuerleitung"), "kondensat": N_("Kondensatschlauch"),
+            "konsole": N_("Konsole der Außeneinheit")}
 NR_G10_3, NR_G10_4, NR_G10_CLC, NR_G10_CLC1 = "7736606771", "7733703987", "7733701951", "7733704066"
 NR_MSG1 = "7733702555"
 NR_WANDKONSOLE, NR_BODENKONSOLE = "7747222358", "7716161065"
@@ -40,7 +48,7 @@ ALTERNATIVE = {  # Hinweistext für Artikel, die nicht automatisch vorgeschlagen
     NR_G10_3: N_("Optional: Alternative zum G 10-4 – laut aktuellem Katalog bis Q4/2026 verfügbar"),
     NR_G10_4: N_("Optional: Internet-Gateway für die App-Steuerung"),
     NR_G10_CLC: N_("Optional: Gateway-Anschluss für Deckenkassetten, zusammen mit G 10-3"),
-    "7738345958": N_("Optional: Alternative zur Silent+ mini – Pumpe mit 800 mm Kabelkanal für Wandgeräte"),
+    NR_PUMPE_KANAL: N_("Optional: Alternative zur Silent+ mini – Pumpe mit 800 mm Kabelkanal für Wandgeräte"),
     NR_PUMPE_EINBAU: N_("Optional: Einbaupumpe für Konsolen und Truhen"),
     NR_WANDKONSOLE: N_("Optional: Wandmontage der Außeneinheit"),
     NR_BODENKONSOLE: N_("Optional: Boden- oder Flachdachaufstellung der Außeneinheit"),
@@ -66,7 +74,7 @@ BILD = {
     **{nr: "adapter" for nr in ("7733703606", "7733703603", "7733703604", "7733703607", "7733703605")},
     NR_KABEL_KLEIN: "kabel", NR_KABEL_GROSS: "kabel", "7733701597": "mcr", "7733704064": "regler",
     NR_SPIRALSCHLAUCH: "spiralschlauch", NR_PUMPE_WAND: "pumpe_mini", NR_PUMPE_EINBAU: "pumpe_einbau",
-    "7738345958": "pumpe_kanal", NR_G10_3: "g10_3", NR_G10_4: "g10_4", NR_G10_CLC: "g10_clc", NR_G10_CLC1: "g10_clc",
+    NR_PUMPE_KANAL: "pumpe_kanal", NR_G10_3: "g10_3", NR_G10_4: "g10_4", NR_G10_CLC: "g10_clc", NR_G10_CLC1: "g10_clc",
     NR_MSG1: "msg1", NR_WANDKONSOLE: "wandkonsole", NR_BODENKONSOLE: "bodenkonsole",
     NR_SOCKEL_450: "sockel_450", NR_SOCKEL_600: "sockel_600",
 }
@@ -90,7 +98,7 @@ GRUPPE = {
     NR_WANDKONSOLE: 0, NR_BODENKONSOLE: 0, NR_SOCKEL_450: 0, NR_SOCKEL_600: 0,
     **{nr: 1 for d in ROHRE.values() for nr in d.values()},
     NR_KABEL_KLEIN: 2, NR_KABEL_GROSS: 2, "7733701597": 2,
-    NR_SPIRALSCHLAUCH: 3, NR_PUMPE_WAND: 3, NR_PUMPE_EINBAU: 3, "7738345958": 3,
+    NR_SPIRALSCHLAUCH: 3, NR_PUMPE_WAND: 3, NR_PUMPE_EINBAU: 3, NR_PUMPE_KANAL: 3,
     NR_G10_3: 4, NR_G10_4: 4, NR_G10_CLC: 4, NR_G10_CLC1: 4, "7733704064": 4,
     NR_MSG1: 5,
     **{nr: 6 for nr in KLEMMRING.values()},
@@ -222,8 +230,10 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
     ies, aes = _innengeraete(konzept), _aussengeraete(konzept)
     laenge = max(projekt.leitungslaenge, 1.0)
 
+    bauseits = set(projekt.bauseits)
+
     # Aufstellung der Außeneinheit
-    for ae in aes:
+    for ae in aes if "konsole" not in bauseits else []:
         if projekt.aufstellung == "wand":
             add(NR_WANDKONSOLE, 1, T("Aufstellort Fassade/Wand: 1 je Außeneinheit"))
         elif projekt.aufstellung == "flachdach":
@@ -238,13 +248,15 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
         if klasse is None:
             ohne_rohr.append(ie.raum)
         else:
-            for l in rohr_pakete(laenge, kat, klasse):
+            for l in rohr_pakete(laenge, kat, klasse) if "rohr" not in bauseits else []:
                 add(ROHRE[klasse][l], 1, T("Grundausstattung: Kältemittelleitung {l} m je Innengerät", l=f"{laenge:g}"))
-            if projekt.boerdelfrei:
+            if projekt.boerdelfrei:  # Klemmringe auch bei Rohr von der Rolle
                 fluessig = '3/8"' if klasse == '5/8"' else '1/4"'
                 add(KLEMMRING[fluessig], 2, T("Bördelfrei gewählt: 2 je Leitung und Seite"))
                 add(KLEMMRING[klasse], 2, T("Bördelfrei gewählt: 2 je Leitung und Seite"))
-        if ie.kuehl <= 5.5:
+        if "kabel" in bauseits:
+            pass
+        elif ie.kuehl <= 5.5:
             add(NR_KABEL_KLEIN, math.ceil(laenge / 5.5),
                 T("Grundausstattung: Steuerleitung je Innengerät (5,5 m je Kabel)"))
         elif ie.kuehl <= 7.5:
@@ -262,15 +274,18 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
 
     # Kondensat: Wandgeräte/Konsolen mit 16-mm-Ablauf; Kassetten haben eine integrierte Pumpe
     mit_schlauch = [ie for ie in ies if ie.bauart in ("Wandgerät", "Konsole")]
-    if mit_schlauch:
+    if mit_schlauch and "kondensat" not in bauseits:
         add(NR_SPIRALSCHLAUCH, math.ceil(len(mit_schlauch) * 3 / 30),
             T("Grundausstattung: Kondensatablauf Ø 16 mm (Rolle 30 m)"))
     if projekt.kondensatpumpe:
         for ie in ies:
             if ie.bauart == "Wandgerät":
-                add(NR_PUMPE_WAND, 1, T("Kondensatpumpe gewählt: unter dem Wandgerät"))
+                add(PUMPE_WAND.get(projekt.pumpe_wand, NR_PUMPE_WAND), 1,
+                    T("Kondensatpumpe gewählt: {art}", art=T(PUMPE_WAND_LABEL.get(projekt.pumpe_wand, "mini"))))
             elif ie.bauart in ("Konsole", "Truhe/Decke"):
                 add(NR_PUMPE_EINBAU, 1, T("Kondensatpumpe gewählt: Einbau in Konsole/Truhe"))
+
+    hinweise += bauseits_hinweise(projekt, konzept)
 
     # App-Steuerung (WLAN)
     if projekt.app_steuerung:
@@ -284,7 +299,7 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
 
     # Basispakete: Set + Montagematerial + Konsole unter einer Bestell-Nr.
     raeume: dict[str, list[str]] = {}
-    for t in konzept.teilsysteme:
+    for t in konzept.teilsysteme if not bauseits else []:
         if t.set and BOPA.get(t.set.typ, {}).get(projekt.aufstellung):
             raeume.setdefault(t.set.typ, []).append(t.bezeichnung)
     for typ, namen in raeume.items():
@@ -303,6 +318,23 @@ def vorschlag(projekt: Projekt, konzept: Konzept, kat: Katalog) -> tuple[dict[st
                           raeume=", ".join(T(n) for n in namen), name=T(z.name), nr=z.bestellnr,
                           preis=fmt_eur(z.preis), vergleich=vergleich))
     return mengen, {nr: "; ".join(t) for nr, t in grund.items()}, hinweise
+
+
+def bauseits_hinweise(projekt: Projekt, konzept: Konzept) -> list[str]:
+    """Was der Installateur selbst stellt, und welche Rohrmaße er dafür braucht."""
+    bauseits = set(projekt.bauseits)
+    if not bauseits:
+        return []
+    out = [T("Bauseits gestellt (nicht im Angebot): {teile}.",
+             teile=", ".join(T(BAUSEITS[b]) for b in BAUSEITS if b in bauseits))]
+    if "rohr" in bauseits:
+        from .kaeltekreis import fuer_konzept
+        masse = [f"{T(an.raum)} {an.ie_fluessig} / {an.ie_gas}" for kk in fuer_konzept(konzept, projekt)
+                 for an in kk.anschluesse if an.ie_fluessig and an.ie_gas]
+        if masse:
+            out.append(T("Kältemittelleitung bauseits, je Innengerät {l} m (Flüssigkeit / Gas): {masse}.",
+                         l=f"{max(projekt.leitungslaenge, 1.0):g}", masse="; ".join(masse)))
+    return out
 
 
 def _optional(passend: str | None) -> str:

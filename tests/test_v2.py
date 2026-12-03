@@ -1317,3 +1317,24 @@ def test_kaeltekreis_stromanschluss_phasen():
     assert kk.phasen == 3 and "L3" in KK.stromanschluss(kk.phasen)[1]
     kk = KK.fuer_teilsystem(_multi("CL5000M 79/3 E", ["CL3000iU W 53 E"]), p)
     assert kk.phasen == 1 and KK.stromanschluss(1) == ("230 V, 1-phasig", "1 Außenleiter (L1)")
+
+
+def test_zubehoer_bauseits_und_pumpenwahl():
+    p = beispielprojekt()
+    p.aufstellung, p.kondensatpumpe = "wand", True
+    k = next(k for k in A.konzepte(p, KAT, "single"))
+    wand = sum(1 for ie in Z._innengeraete(k) if ie.bauart == "Wandgerät")
+    assert wand
+    for art, nr in Z.PUMPE_WAND.items():
+        p.pumpe_wand = art
+        mengen, _, _ = Z.vorschlag(p, k, KAT)
+        assert mengen.get(nr, 0) >= wand, art
+        assert not any(mengen.get(n) for a, n in Z.PUMPE_WAND.items() if a != art and n != Z.NR_PUMPE_EINBAU)
+    voll, _, _ = Z.vorschlag(p, k, KAT)
+    p.bauseits = ["rohr", "kabel", "kondensat", "konsole"]
+    mengen, _, hinweise = Z.vorschlag(p, k, KAT)
+    weg = {nr for d in Z.ROHRE.values() for nr in d.values()} | {Z.NR_KABEL_KLEIN, Z.NR_KABEL_GROSS,
+                                                                  Z.NR_SPIRALSCHLAUCH, Z.NR_WANDKONSOLE}
+    assert any(nr in voll for nr in weg) and not set(mengen) & weg
+    assert any("Bauseits gestellt" in h for h in hinweise) and any('3/8"' in h for h in hinweise)
+    assert Z.NR_PUMPE_EINBAU in mengen or Z.PUMPE_WAND[p.pumpe_wand] in mengen  # Pumpe bleibt Bosch

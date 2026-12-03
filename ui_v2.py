@@ -1323,6 +1323,7 @@ def kaeltekreis_bereich(p: Projekt, konzept: A.Konzept) -> None:
                                                          "Außeneinheit; Grundlage für Prüfung und Zubehör."))
     if neu != p.leitungslaenge:
         p.leitungslaenge = neu
+        _ss().v2_rev += 1  # Feld im Zubehörbereich mit dem neuen Wert aufbauen
         st.rerun()
     c2.caption(T("Grenzwerte laut Bosch-Stammdaten. Maßgeblich ist die Installationsanleitung des Geräts.") + " "
                + T("Absicherung und Leitungsquerschnitt laut Montageanleitung des Herstellers; eine "
@@ -1428,9 +1429,30 @@ def zubehoer_bereich(p: Projekt, k: A.Konzept, kat: Katalog) -> None:
                                  "integrierte Pumpe."))
         if not bedarf:
             c2.caption(T("WLAN integriert"))
-        if (laenge, app, boerdel, pumpe) != (p.leitungslaenge, p.app_steuerung, p.boerdelfrei, p.kondensatpumpe):
+        pumpe_wand = p.pumpe_wand
+        if pumpe and any(ie.bauart == "Wandgerät" for ie in Z._innengeraete(k)):
+            optionen = list(Z.PUMPE_WAND_LABEL)
+            pumpe_wand = st.radio(T("Kondensatpumpe für Wandgeräte"), optionen, optionen.index(p.pumpe_wand),
+                                  format_func=lambda o: T(Z.PUMPE_WAND_LABEL[o]), horizontal=True, key=_k("zpumpe_wand"),
+                                  help=T("Drei Pumpen im Angebot: Silent+ mini sitzt sichtbar unter dem Gerät, die "
+                                         "Kanalpumpe verschwindet im 800-mm-Kabelkanal, die Einbaupumpe im Gerät. "
+                                         "Konsolen und Truhen erhalten immer die Einbaupumpe."))
+        optionen = list(Z.BAUSEITS)
+        bauseits = st.multiselect(T("Bauseits gestellt (nicht im Angebot)"), optionen,
+                                  [b for b in p.bauseits if b in optionen], format_func=lambda o: T(Z.BAUSEITS[o]),
+                                  key=_k("zbauseits"), placeholder=T("Alles von Bosch"),
+                                  help=T("Material, das der Klimatechniker selbst mitbringt, z. B. Kupferrohr, Kabel und "
+                                         "Kondensatschlauch von der Rolle. Diese Artikel werden nicht vorgeschlagen; "
+                                         "die nötigen Rohrmaße stehen in den Hinweisen."))
+        if (laenge, app, boerdel, pumpe, pumpe_wand, bauseits) != (p.leitungslaenge, p.app_steuerung, p.boerdelfrei,
+                                                                   p.kondensatpumpe, p.pumpe_wand, p.bauseits):
+            if laenge != p.leitungslaenge:
+                _ss().v2_rev += 1  # Feld im Bereich Kältemittelleitungen mit dem neuen Wert aufbauen
             p.leitungslaenge, p.app_steuerung, p.boerdelfrei, p.kondensatpumpe = laenge, app, boerdel, pumpe
+            p.pumpe_wand, p.bauseits = pumpe_wand, bauseits
             st.rerun()
+        for h in Z.bauseits_hinweise(p, k):
+            st.caption("🔧 " + h)
         st.caption(T("WLAN") + ": " + " · ".join(Z.wlan_uebersicht(k)))
         alle = st.toggle(T("Alle Zubehörartikel zeigen"), key=_k("zalle"),
                          help=T("Auch Artikel, die nicht automatisch vorgeschlagen werden – Menge mit + erhöhen."))
